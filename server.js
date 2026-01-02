@@ -19,6 +19,11 @@ const MessageSchema = new mongoose.Schema({
 
 const Message = mongoose.model("Message", MessageSchema);
 
+// Root route (test backend is alive)
+app.get("/", (req, res) => {
+  res.send("Backend is running");
+});
+
 // API route
 app.get("/api/message", async (req, res) => {
   const msg = await Message.findOne();
@@ -26,6 +31,5 @@ app.get("/api/message", async (req, res) => {
 });
 
 // Start server
-app.listen(process.env.PORT, () => {
-  console.log("Server running on port", process.env.PORT);
-});
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log("Server running on port", PORT));
